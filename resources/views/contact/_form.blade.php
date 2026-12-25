@@ -72,12 +72,6 @@
 </div>
 
 <!-- 電話番号 -->
-@php
-    $telParts = explode('-', old('tel', ''));
-    $tel1 = old('tel1', $telParts[0] ?? '');
-    $tel2 = old('tel2', $telParts[1] ?? '');
-    $tel3 = old('tel3', $telParts[2] ?? '');
-@endphp
 <div class="grid grid-cols-3 gap-8 mb-4">
     <div class="col-span-1 flex items-center">
         <label class="text-sm text-[#6b5744]">
@@ -86,20 +80,9 @@
         </label>
     </div>
     <div class="col-span-2">
-        <div class="flex items-center gap-2">
-            <input type="tel" name="tel1" id="tel1" placeholder="080" value="{{ $tel1 }}"
-                maxlength="4"
-                class="w-28 px-4 py-3 bg-[#f5f5f5] border-0 text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-gray-300" />
-            <span class="text-gray-500">-</span>
-            <input type="tel" name="tel2" id="tel2" placeholder="1234" value="{{ $tel2 }}"
-                maxlength="4"
-                class="w-28 px-4 py-3 bg-[#f5f5f5] border-0 text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-gray-300" />
-            <span class="text-gray-500">-</span>
-            <input type="tel" name="tel3" id="tel3" placeholder="5678" value="{{ $tel3 }}"
-                maxlength="4"
-                class="w-28 px-4 py-3 bg-[#f5f5f5] border-0 text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-gray-300" />
-        </div>
-        <input type="hidden" name="tel" id="tel" value="{{ old('tel') }}">
+        <input type="tel" name="tel" id="tel" placeholder="例: 08012345678" value="{{ old('tel') }}"
+            maxlength="11"
+            class="w-full px-4 py-3 bg-[#f5f5f5] border-0 text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-gray-300" />
         @error('tel')
             <div class="mt-1 text-sm text-red-600">{{ $message }}</div>
         @enderror
@@ -182,8 +165,8 @@
         <div class="flex flex-wrap gap-4 py-3">
             @foreach ($tags as $tag)
                 <label class="flex items-center cursor-pointer">
-                    <input type="checkbox" name="tag_ids[]" value="{{ $tag->id }}"
-                        {{ in_array($tag->id, old('tag_ids', [])) ? 'checked' : '' }}
+                    <input type="checkbox" name="tags[]" value="{{ $tag->id }}"
+                        {{ in_array($tag->id, old('tags', [])) ? 'checked' : '' }}
                         class="w-4 h-4 text-[#6b5744] border-gray-300 focus:ring-[#6b5744]" />
                     <span class="ml-2 text-gray-700">{{ $tag->name }}</span>
                 </label>

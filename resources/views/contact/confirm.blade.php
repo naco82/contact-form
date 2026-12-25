@@ -1,4 +1,14 @@
-<x-guest-layout>
+<!DOCTYPE html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ config('app.name', 'Laravel') }}</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+</head>
+
+<body>
     <div class="bg-white min-h-screen">
         <div class="max-w-3xl mx-auto px-8 py-12">
             <h1 class="text-2xl font-serif text-[#6b5744] text-center mb-10">Confirm</h1>
@@ -117,9 +127,9 @@
                 <input type="hidden" name="address" value="{{ $validated['address'] }}">
                 <input type="hidden" name="building" value="{{ $validated['building'] ?? '' }}">
                 <input type="hidden" name="category_id" value="{{ $validated['category_id'] }}">
-                @if (!empty($validated['tag_ids']))
-                    @foreach ($validated['tag_ids'] as $tagId)
-                        <input type="hidden" name="tag_ids[]" value="{{ $tagId }}">
+                @if (!empty($validated['tags']))
+                    @foreach ($validated['tags'] as $tagId)
+                        <input type="hidden" name="tags[]" value="{{ $tagId }}">
                     @endforeach
                 @endif
                 <input type="hidden" name="detail" value="{{ $validated['detail'] }}">
@@ -130,12 +140,13 @@
                         class="px-16 py-3 bg-[#7d7470] hover:bg-[#6b5f57] border border-transparent rounded font-medium text-white transition">
                         送信
                     </button>
-                    <button type="button" onclick="history.back()"
-                        class="px-8 py-3 text-[#6b5744] transition">
+                    <button type="submit" name="back" value="1" class="px-8 py-3 text-[#6b5744] transition">
                         修正
                     </button>
                 </div>
             </form>
         </div>
     </div>
-</x-guest-layout>
+</body>
+
+</html>
