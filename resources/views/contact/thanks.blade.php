@@ -1,4 +1,14 @@
-<x-guest-layout>
+<!DOCTYPE html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ config('app.name', 'Laravel') }}</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+</head>
+
+<body>
     <div class="relative min-h-screen flex items-center justify-center overflow-x-hidden bg-white">
         <!-- 背景の大きな "Thank you" テキスト -->
         <div class="absolute inset-0 flex items-center justify-center pointer-events-none px-4">
@@ -14,11 +24,13 @@
                 お問い合わせありがとうございました
             </h2>
             <div class="flex justify-center">
-                <a href="/"
+                <a href="{{ route('contact.index') }}"
                     class="px-8 py-3 bg-amber-900 text-white rounded-md hover:bg-amber-800 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:ring-offset-2 transition-colors uppercase tracking-wide">
                     HOME
                 </a>
             </div>
         </div>
     </div>
-</x-guest-layout>
+</body>
+
+</html>
