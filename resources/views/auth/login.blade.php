@@ -1,4 +1,22 @@
-<x-guest-layout>
+<!DOCTYPE html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+
+    <title>{{ config('app.name', 'Laravel') }}</title>
+
+    <!-- Fonts -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600&display=swap">
+
+    <!-- Styles / Scripts-->
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+
+</head>
+
+<body>
     <div class="min-h-screen flex flex-col justify-center items-center py-6 px-4">
         <div class="w-full max-w-md">
             <h1 class="text-3xl font-serif text-amber-900 text-center mb-6">{{ __('Login') }}</h1>
@@ -12,8 +30,8 @@
                         </label>
                         <input id="email"
                             class="block mt-1 w-full border-gray-200 bg-gray-50 text-gray-900 placeholder-gray-300 focus:border-amber-500 focus:ring-amber-500 rounded-md shadow-sm px-3 py-2"
-                            type="email" name="email" value="{{ old('email') }}" placeholder="email@example.com" required
-                            autofocus />
+                            type="email" name="email" value="{{ old('email') }}" placeholder="email@example.com"
+                            required autofocus />
                         @if ($errors->get('email'))
                             <ul class="text-sm text-red-600 space-y-1 mt-2">
                                 @foreach ((array) $errors->get('email') as $message)
@@ -50,4 +68,6 @@
             </div>
         </div>
     </div>
-</x-guest-layout>
+</body>
+
+</html>
