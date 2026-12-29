@@ -1,66 +1,148 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# COACHTECHお問い合わせフォーム
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## 概要
 
-## About Laravel
+- お問い合わせ入力・確認・送信・完了
+- 管理者ログイン・ログアウト（Laravel Fortify）
+- ログイン後の確認・検索・削除
+- タグ追加・編集・更新・削除
+- 公開API実装
+- テスト（CRUD / 認証 / API）実装
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## ER図
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+```mermaid
+erDiagram
+    categories ||--o{ contacts : "has"
+    contacts ||--o{ contact_tag : "has"
+    tags ||--o{ contact_tag : "has"
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+    users {
+        bigint id PK
+        varchar(255) name "NOT NULL"
+        varchar(255) email UK "NOT NULL"
+        timestamp email_verified_at "NULL"
+        varchar(255) password "NOT NULL"
+        varchar(100) remember_token "NULL"
+        timestamp created_at "NULL"
+        timestamp updated_at "NULL"
+    }
 
-## Learning Laravel
+    categories {
+        bigint id PK
+        varchar(255) content "NOT NULL"
+        timestamp created_at "NULL"
+        timestamp updated_at "NULL"
+    }
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+    contacts {
+        bigint id PK
+        bigint category_id FK "NOT NULL"
+        varchar(255) first_name "NOT NULL"
+        varchar(255) last_name "NOT NULL"
+        tinyint gender "NOT NULL (1:男性, 2:女性, 3:その他)"
+        varchar(255) email "NOT NULL"
+        varchar(11) tel "NOT NULL"
+        varchar(255) address "NOT NULL"
+        varchar(255) building "NULL"
+        varchar(120) detail "NOT NULL"
+        timestamp created_at "NULL"
+        timestamp updated_at "NULL"
+    }
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+    tags {
+        bigint id PK
+        varchar(50) name UK "NOT NULL"
+        timestamp created_at "NULL"
+        timestamp updated_at "NULL"
+    }
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+    contact_tag {
+        bigint id PK
+        bigint contact_id FK "NOT NULL"
+        bigint tag_id FK "NOT NULL"
+        timestamp created_at "NULL"
+        timestamp updated_at "NULL"
+    }
+```
 
-## Laravel Sponsors
+## 環境構築手順
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### 1. リポジトリをクローンしてディレクトリへ移動
 
-### Premium Partners
+```bash
+git clone git@github.com:naco82/contact-form.git
+cd contact-form
+```
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+### 2. 環境変数ファイルを作成
 
-## Contributing
+```bash
+cp .env.example .env
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 3. Composer依存パッケージのインストール
 
-## Code of Conduct
+```bash
+docker run --rm \
+  -u "$(id -u):$(id -g)" \
+  -v "$(pwd):/var/www/html" \
+  -w /var/www/html \
+  -e COMPOSER_CACHE_DIR=/tmp/composer_cache \
+  laravelsail/php82-composer:latest \
+  composer install
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 4. Dockerコンテナ（Laravel Sail）を起動
 
-## Security Vulnerabilities
+```bash
+./vendor/bin/sail up -d
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 5. アプリケーションキーの生成
 
-## License
+```bash
+./vendor/bin/sail artisan key:generate
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### 6. データベースのマイグレーションと初期データ投入
+
+```bash
+./vendor/bin/sail artisan migrate --seed
+```
+
+※ 既存のデータベースをリセットして再投入する場合は以下を実行してください。
+
+```bash
+./vendor/bin/sail artisan migrate:fresh --seed
+```
+
+### 7. フロントエンドのセットアップ
+
+Sailコンテナが起動している状態で実行してください。
+
+```bash
+./vendor/bin/sail npm install
+./vendor/bin/sail npm run dev
+```
+
+※ `./vendor/bin/sail npm run dev` は実行したままにしてください。
+
+## 使用技術
+
+- PHP: 8.2
+- Laravel: 10.x
+- DB: MySQL 8.0
+- フロントエンド: Vite, Tailwind CSS ^3.4.0
+- 開発ツール: Docker / Laravel Sail / phpMyAdmin
+
+## 開発環境URL
+
+- お問い合わせフォーム：http://localhost
+- ログイン画面：http://localhost/login
+- 管理者画面：http://localhost/admin
+- phpMyAdmin：http://localhost:8080
+
+## 作成者
+
+櫻田佳奈子
